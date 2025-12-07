@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Complaints | Driver Helper Admin</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:"Segoe UI", Arial, sans-serif;
+        background:#f5f6fa;
+        color:#333;
+    }
+
+    header{
+        background:#2c3e50;
+        color:white;
+        padding:15px 30px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .header-content{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .header-content h1{
+        margin:0;
+        font-size:22px;
+    }
+
+    .profile-img{
+        width:40px;height:40px;border-radius:50%;border:2px solid #fff;
+        object-fit:cover;
+    }
+
+    .container{
+        padding:30px;
+    }
+
+    .complaint-card{
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        margin-bottom:20px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .complaint-header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        font-size:18px;
+        font-weight:600;
+        color:#2c3e50;
+    }
+
+    .complaint-details{
+        margin:10px 0;
+        line-height:1.5;
+    }
+
+    .btn{
+        background:#2c3e50;
+        color:white;
+        padding:8px 15px;
+        border-radius:6px;
+        text-decoration:none;
+    }
+
+    .btn:hover{
+        background:#1a252f;
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>View Complaints</h1>
+        <img src="{% static 'assets/admin.png' %}" class="profile-img">
+    </div>
+</header>
+
+<div class="container">
+ {% for c in Complaints %}
+    <div class="complaint-card">
+
+        <div class="complaint-header">
+            <span>Complaint #{{ c.id }}</span>
+            <a href="#" class="btn">Resolve</a>
+        </div>
+
+        <div class="complaint-details">
+            <strong>User:</strong> {{ c.user.name }} <br>
+            <strong>Email:</strong> {{ c.user.email }} <br>
+            <strong>Date:</strong> {{ c.date }} <br><br>
+
+            <strong>Subject:</strong> {{ c.subject }} <br><br>
+            <strong>Description:</strong> <br>
+            {{ c.description }}
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

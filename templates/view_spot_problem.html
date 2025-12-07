@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Spot Problems</title>
+<style>
+    body{margin:0;font-family:"Segoe UI";background:#f5f6fa;}
+    header{background:#2c3e50;color:white;padding:15px 30px;}
+    .header-content{display:flex;justify-content:space-between;align-items:center;}
+    .profile-img{width:40px;height:40px;border-radius:50%;}
+    .container{padding:30px;}
+    .problem-card{background:white;padding:20px;border-radius:10px;margin-bottom:15px;box-shadow:0 3px 10px rgba(0,0,0,.1);}
+    .problem-header{display:flex;justify-content:space-between;font-weight:600;color:#2c3e50;}
+    .btn{padding:6px 12px;background:#2c3e50;color:white;text-decoration:none;border-radius:5px;}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>Spot Problems & Tracking</h1>
+        <img src="{% static 'assets/admin.png' %}" class="profile-img">
+    </div>
+</header>
+
+<div class="container">
+
+    {% for p in Accident_Report %}
+    <div class="problem-card">
+        <div class="problem-header">
+            <span>{{ p.title }}</span>
+            <a href="#" class="btn">View Location</a>
+        </div>
+        <p>{{ p.description }}</p>
+        <small>Reported by: {{ p.user.name }} | {{ p.date }}</small>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

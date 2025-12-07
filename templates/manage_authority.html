@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Authority| Driver Helper Admin</title>
+<style>
+    body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f5f6fa;}
+    header{background:#2c3e50;color:#fff;padding:15px 30px;box-shadow:0 2px 5px rgba(0,0,0,.2);}
+    .header-content{display:flex;justify-content:space-between;align-items:center;}
+    .header-content h1{margin:0;font-size:22px;}
+    .admin-profile{display:flex;align-items:center;gap:10px;cursor:pointer;}
+    .profile-img{width:40px;height:40px;border-radius:50%;border:2px solid #fff;object-fit:cover;}
+    .page-container{padding:30px;}
+    table{width:100%;border-collapse:collapse;background:white;box-shadow:0 3px 8px rgba(0,0,0,0.1);}
+    th,td{padding:12px 15px;text-align:left;border-bottom:1px solid #ddd;}
+    th{background:#2c3e50;color:white;font-size:16px;}
+    tr:hover{background:#e8f5e9;}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>View Authority</h1>
+        <div class="admin-profile">
+            <img src="{% static 'assets/admin.png' %}" class="profile-img">
+        </div>
+    </div>
+</header>
+
+<div class="page-container">
+    <table>
+        <tr>
+            <th> ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>place</th>
+            <th>department</th>
+            <th>status</th>
+        </tr>
+
+        {% for authority in m %}
+        <tr>
+            <td>{{ authority.id }}</td>
+            <td>{{ authority.name }}</td>
+            <td>{{ authority.email }}</td>
+            <td>{{ authority.phone }}</td>
+            <td>{{ authority.place }}</td>
+            <td>{{ authority.department }}</td>
+{#            <td>{{ authority.status }}</td>#}
+{#            <td><a href="#" style="color:#2c3e50;font-weight:600;">View</a></td>#}
+
+    <td>
+        {% if authority.status == "pending" %}
+            <a href="{% url 'approve_authority' authority.id %}"
+               style="padding:6px 10px;background:#27ae60;color:white;border-radius:5px;text-decoration:none;">Approve</a>
+
+            <a href="{% url 'reject_authority' authority.id %}"
+               style="padding:6px 10px;background:#c0392b;color:white;border-radius:5px;text-decoration:none;margin-left:5px;">Reject</a>
+        {% else %}
+            {{ authority.status }}
+        {% endif %}
+    </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>
